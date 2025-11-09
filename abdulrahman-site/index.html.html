@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABDULRAHMAN Travel | عبد الرحمن ترافل</title>
+  <style>
+    :root {
+      --bg-color: #f4f4f9;
+      --text-color: #333;
+      --header-bg: linear-gradient(to right, #0066cc, #00aaff);
+      --nav-bg: #004080;
+      --accent: #00ccff;
+    }
+
+    body.dark {
+      --bg-color: #1b1b1b;
+      --text-color: #eee;
+      --header-bg: linear-gradient(to right, #002244, #004488);
+      --nav-bg: #001a33;
+      --accent: #ffaa00;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: var(--bg-color);
+      color: var(--text-color);
+      direction: ltr;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    header {
+      background: var(--header-bg);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2em;
+    }
+
+    .controls {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #004080;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    nav {
+      background: var(--nav-bg);
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #0066cc;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: var(--nav-bg);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="controls">
+      <button id="darkMode">🌙</button>
+      <button id="langToggle">العربية 🇸🇦</button>
+    </div>
+    <h1 id="title">ABDULRAHMAN Travel</h1>
+    <p id="subtitle">Discover the world through my lens 🌍</p>
+  </header>
+
+  <nav>
+    <a href="#about" id="navAbout">About</a>
+    <a href="#trips" id="navTrips">My Trips</a>
+    <a href="#blog" id="navBlog">Blog</a>
+    <a href="#contact" id="navContact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2 id="aboutTitle">About Me</h2>
+    <p id="aboutText">
+      I'm Abdulrahman, a travel lover who enjoys exploring new cultures, food, and hidden gems around the world.
+    </p>
+  </section>
+
+  <section id="trips">
+    <h2 id="tripsTitle">My Trips</h2>
+    <div class="gallery">
+      <img src="https://source.unsplash.com/featured/?paris" alt="Paris">
+      <img src="https://source.unsplash.com/featured/?japan" alt="Japan">
+      <img src="https://source.unsplash.com/featured/?dubai" alt="Dubai">
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2 id="blogTitle">Travel Blog</h2>
+    <p id="blogText"><strong>How I Traveled to Italy on a Budget</strong><br>
+    An unforgettable trip that taught me how to plan smart and travel light!</p>
+  </section>
+
+  <section id="contact">
+    <h2 id="contactTitle">Contact Me</h2>
+    <p id="contactText">
+      📧 Email: <a href="mailto:abdulrahman@travel.com">abdulrahman@travel.com</a><br>
+      📷 Instagram: <a href="#">@abdulrahman.travel</a><br>
+      🎥 YouTube: <a href="#">Abdulrahman Travel</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 ABDULRAHMAN Travel | Designed by Abdulrahman</p>
+  </footer>
+
+  <script>
+    const langToggle = document.getElementById("langToggle");
+    const darkMode = document.getElementById("darkMode");
+    let isArabic = false;
+    let dark = false;
+
+    langToggle.addEventListener("click", () => {
+      isArabic = !isArabic;
+      document.body.style.direction = isArabic ? "rtl" : "ltr";
+
+      if (isArabic) {
+        langToggle.textContent = "English 🇬🇧";
+        document.getElementById("title").textContent = "عبد الرحمن ترافل";
+        document.getElementById("subtitle").textContent = "اكتشف العالم بعدستي 🌍";
+        document.getElementById("navAbout").textContent = "من أنا";
+        document.getElementById("navTrips").textContent = "رحلاتي";
+        document.getElementById("navBlog").textContent = "مدونة";
+        document.getElementById("navContact").textContent = "تواصل";
+        document.getElementById("aboutTitle").textContent = "من أنا";
+        document.getElementById("aboutText").textContent =
+          "أنا عبد الرحمن، عاشق للسفر واستكشاف الثقافات الجديدة والأماكن الجميلة حول العالم.";
+        document.getElementById("tripsTitle").textContent = "رحلاتي";
+        document.getElementById("blogTitle").textContent = "مدونة السفر";
+        document.getElementById("blogText").innerHTML =
+          "<strong>كيف سافرت إلى إيطاليا بأقل التكاليف</strong><br> تجربة رائعة تعلمت منها التخطيط المسبق وأهمية المرونة في الرحلات!";
+        document.getElementById("contactTitle").textContent = "تواصل معي";
+        document.getElementById("contactText").innerHTML =
+          "📧 البريد الإلكتروني: <a href='mailto:abdulrahman@travel.com'>abdulrahman@travel.com</a><br>📷 إنستغرام: <a href='#'>@abdulrahman.travel</a><br>🎥 يوتيوب: <a href='#'>Abdulrahman Travel</a>";
+      } else {
+        langToggle.textContent = "العربية 🇸🇦";
+        document.getElementById("title").textContent = "ABDULRAHMAN Travel";
+        document.getElementById("subtitle").textContent = "Discover the world through my lens 🌍";
+        document.getElementById("navAbout").textContent = "About";
+        document.getElementById("navTrips").textContent = "My Trips";
+        document.getElementById("navBlog").textContent = "Blog";
+        document.getElementById("navContact").textContent = "Contact";
+        document.getElementById("aboutTitle").textContent = "About Me";
+        document.getElementById("aboutText").textContent =
+          "I'm Abdulrahman, a travel lover who enjoys exploring new cultures, food, and hidden gems around the world.";
+        document.getElementById("tripsTitle").textContent = "My Trips";
+        document.getElementById("blogTitle").textContent = "Travel Blog";
+        document.getElementById("blogText").innerHTML =
+          "<strong>How I Traveled to Italy on a Budget</strong><br> An unforgettable trip that taught me how to plan smart and travel light!";
+        document.getElementById("contactTitle").textContent = "Contact Me";
+        document.getElementById("contactText").innerHTML =
+          "📧 Email: <a href='mailto:abdulrahman@travel.com'>abdulrahman@travel.com</a><br>📷 Instagram: <a href='#'>@abdulrahman.travel</a><br>🎥 YouTube: <a href='#'>Abdulrahman Travel</a>";
+      }
+    });
+
+    darkMode.addEventListener("click", () => {
+      dark = !dark;
+      document.body.classList.toggle("dark", dark);
+      darkMode.textContent = dark ? "☀" : "🌙";
+    });
+  </script>
+
+</body>
+</html>
